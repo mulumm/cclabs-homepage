@@ -74,7 +74,7 @@ const PatentPage = () => {
                 Patents
               </h1>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
-                This is the current status of intellectual property rights held by CCLabs.
+                This is the current status of intellectual property rights held by IC&SRI
               </p>
             </div>
 
@@ -153,8 +153,8 @@ const PatentPage = () => {
                     </div>
                     <div className="relative z-10 flex flex-col md:flex-row items-center justify-around gap-12">
                       <div className="text-center md:text-left">
-                        <h2 className="text-2xl font-bold text-white mb-2"> CCLabs Patent Status</h2>
-                        <p className="text-gray-500 font-light">Continuing technological innovation based on <p></p>CCLabs intellectual property rights.</p>
+                        <h2 className="text-2xl font-bold text-white mb-2"> IC&SRI Patent Status</h2>
+                        <p className="text-gray-500 font-light">Continuing technological innovation based on <p></p>IC&SRI intellectual property rights.</p>
                       </div>
                       <div className="flex flex-col items-center">
                         <div className="text-7xl font-black text-[#4dabf7] mb-2 tracking-tighter">
