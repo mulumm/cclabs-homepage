@@ -71,6 +71,18 @@ const Footer = () => {
                   <p className="text-sm text-gray-300 group-hover:text-white font-mono transition-colors">jungsoft97@smu.ac.kr</p>
                 </div>
               </p>
+
+              <p
+                className="group flex items-center gap-3 p-3 rounded-lg bg-[#151b2b] border border-white/5 hover:border-[#4dabf7]/30 transition-all duration-300"
+              >
+                <div className="w-8 h-8 rounded-full bg-[#0f1420] flex items-center justify-center text-gray-500 group-hover:text-[#4dabf7] transition-colors">
+                  <Mail size={14} />
+                </div>
+                <div>
+                  <p className="text-xs text-gray-500 mb-0.5">Professor</p>
+                  <p className="text-sm text-gray-300 group-hover:text-white font-mono transition-colors">sukang@smu.ac.kr</p>
+                </div>
+              </p>
             </div>
           </div>
         </div>
