@@ -132,7 +132,7 @@ const RecruitmentPage = () => {
             Recruitment
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
-            With IC-SRI, we are recruiting passionate researchers<br className="hidden md:block"/>
+            With IC&SRI, we are recruiting passionate researchers<br className="hidden md:block"/>
             to build the future of artificial intelligence.
           </p>
 

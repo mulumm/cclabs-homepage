@@ -112,7 +112,7 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
           <div className="flex-shrink-0 cursor-pointer" onClick={() => handleNavigation('Main')}>
             <img
               src="/IC_SRI_logo.svg"
-              alt="IC-SRI"
+              alt="IC&SRI"
               className="h-10 w-auto object-contain hover:opacity-90 transition-opacity"
             />
           </div>
