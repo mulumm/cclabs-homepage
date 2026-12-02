@@ -2,23 +2,30 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // 타입 정의
-export type MenuType = 'Main' | 'People' | 'Research' | 'Project' | 'Playground' |'News' | 'Patent' | 'Recruitment';
+export type MenuType = 'Main' | 'People' | 'Research' | 'Project' | 'Playground' |'News' | 'Patent' | 'Center' | 'Recruitment';
 export interface HeaderProps {
   currentPage: string;
   onPageChange: (page: MenuType) => void;
 }
+
+// 내부 식별자와 다르게 보여줄 메뉴 라벨
+const MENU_LABEL: Partial<Record<MenuType, string>> = {
+  Research: 'PAPER & RESEARCH',
+  Center: 'CORE-AX'
+};
 
 const Header = ({ currentPage, onPageChange }: HeaderProps) => {
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   // Playground는 준비 중이라 메뉴에서 숨김 (다시 보이려면 아래 배열에 'Playground' 추가)
-  const menuItems: MenuType[] = ['Main', 'People', 'Research', 'Project', 'News', 'Patent', 'Recruitment'];
+  const menuItems: MenuType[] = ['Main', 'People', 'Research', 'Project', 'News', 'Patent', 'Center', 'Recruitment'];
 
   const subMenus: { [key: string]: string[] } = {
     People: ['ADVISOR', 'RESEARCH PROFESSORS', 'PH.D. STUDENTS', "MASTER'S STUDENTS", 'UNDERGRADUATE STUDENTS', 'ALUMNI'],
     Research: ['International Conference', 'International Journal', 'Korean Conference', 'Korean Journal'],
     Project: ['GOVERNMENT PROJECT', 'INDUSTRY COLLABORATION'],
+    Center: ['ABOUT', 'ACHIEVEMENTS', 'RESOURCES'],
   };
 
   // [핵심] 텍스트 매핑 로직을 함수로 분리 (유지보수 용이성)
@@ -38,6 +45,12 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
       if (lowered.includes('international') && lowered.includes('journal')) return 'International journal';
       if (lowered.includes('korean') && lowered.includes('conference')) return 'Korean academic conference';
       if (lowered.includes('korean') && lowered.includes('journal')) return 'Korean journal';
+      return subItem;
+    }
+    if (menu === 'Center') {
+      if (lowered.includes('about')) return 'about';
+      if (lowered.includes('achievement')) return 'achievements';
+      if (lowered.includes('resource')) return 'resources';
       return subItem;
     }
     if (menu === 'Project') {
@@ -123,7 +136,7 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
                     `}
                     style={{ WebkitTapHighlightColor: 'transparent' }}
                   >
-                    <span className="font-sans text-base">{item === 'Research' ? 'PAPER & RESEARCH' : item}</span>
+                    <span className="font-sans text-base">{MENU_LABEL[item] ?? item}</span>
                     <span
                       className={`absolute -bottom-2 left-0 w-full h-0.5 bg-[#4dabf7] transition-opacity duration-200 
                         ${currentPage.toLowerCase() === item.toLowerCase() ? 'opacity-100' : 'opacity-0'}
@@ -172,7 +185,7 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
                   onClick={() => handleNavigation(item)}
                   className="block w-full text-left px-3 py-4 text-base font-bold text-white bg-transparent border-none hover:bg-white/5 border-b border-white/5 uppercase focus:outline-none"
                 >
-                  {item === 'Research' ? 'PAPER & RESEARCH' : item}
+                  {MENU_LABEL[item] ?? item}
                 </button>
                 {/* 모바일에서도 서브메뉴를 보여주고 싶다면 아래 주석 해제 */}
                 {/* {subMenus[item] && (

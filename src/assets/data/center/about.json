@@ -1,0 +1,69 @@
+{
+  "name": "글로벌 CORE-AX 공동 연구를 통한 저작권 원천기술 확보 및 선도형 융합인재 양성",
+  "shortName": "Global CORE-AX",
+  "nameEn": "",
+  "tagline": "An integrated pipeline for securing sovereignty in talent, technology, and standards",
+  "overview": "AI 대전환(AX)의 시대에 새롭게 발생하는 저작권 기술 문제를 선제적으로 해결하기 위해, 상명대학교 · 미국 산호세주립대학교(SJSU) · 미국영화산업협회(MPA)가 글로벌 기술 동맹을 맺고 선진 저작권 기술을 함께 교육하고 연구합니다.\n\n참여기업과 함께 AX 시대의 저작권 기술 표준을 선도할 실무형 CORE 인재를 양성하여, '인재 · 기술 · 표준 주권'을 확보하는 통합 파이프라인을 구축하는 것이 본 사업단의 목표입니다.\n\n주관기관인 상명대학교는 2009년 국내 최초로 학부에 저작권보호학과를, 2010년 대학원에 저작권학과를 설립하여 15년 이상 석·박사 인력을 배출해온 국내 유일의 저작권 전문 교육기관입니다. 본 사업은 2026년 문화체육관광 연구개발사업의 신규 지원과제로 선정되었습니다.",
+  "goals": [
+    "Global Core Talent : 현지 파견과 공동 연구·논문·특허 실적을 통한 글로벌 즉시 전력감 인재 양성",
+    "Original Tech & Standard : 생성형 AI 저작권 보호 원천기술 확보 및 TTA·ISO/IEC 등 국내외 표준화 주도",
+    "Sustainable Network : 해외 협력기관과의 저작권 기술 조인트 랩 운영 및 기업 기술이전을 통한 산업적 확산"
+  ],
+  "core": [
+    {
+      "letter": "C",
+      "title": "Copyright Domain Expert",
+      "description": "저작권법과 저작권 기술 구조를 완벽히 이해하는 인재"
+    },
+    {
+      "letter": "O",
+      "title": "On-site Problem Solver",
+      "description": "기업의 현장 솔루션에 즉시 투입 가능한 실무 역량"
+    },
+    {
+      "letter": "R",
+      "title": "Research Excellence",
+      "description": "글로벌 저작권 기술을 선도하는 R&D 수행 능력"
+    },
+    {
+      "letter": "E",
+      "title": "Ethical Leader",
+      "description": "AI 윤리와 저작권 보호 의식을 갖춘 리더"
+    }
+  ],
+  "consortium": [
+    {
+      "role": "주관연구개발기관",
+      "name": "상명대학교 산학협력단",
+      "description": "인력양성(해외 파견, 교과·비교과 운영)과 생성형 AI 저작권 기술 연구를 총괄. 디지털 워터마킹과 저작물 식별, C2PA 및 Data-centric 저작권 기술, 국내외 표준화 활동을 수행"
+    },
+    {
+      "role": "해외협력기관",
+      "name": "산호세주립대학교 (SJSU)",
+      "description": "실리콘밸리 중심부의 데이터사이언스 역량을 바탕으로 AI 데이터 정제 기술과 C2PA 기술을 공동 연구하고, 파견 대학원생의 연구를 지도"
+    },
+    {
+      "role": "해외협력기관",
+      "name": "미국영화산업협회 (MPA)",
+      "description": "글로벌 저작권 산업의 최신 요구사항을 국제 PBL 커리큘럼에 반영하고, 산업 현장 교육과 멘토링·심사를 지원"
+    },
+    {
+      "role": "공동연구개발기관",
+      "name": "㈜디알엠인사이드",
+      "description": "웹툰·쇼츠·AI 저작물 모니터링 및 식별 기술과 AI 학습데이터 무결성 탐지 기술을 연구"
+    },
+    {
+      "role": "공동연구개발기관",
+      "name": "㈜어셈브릭스",
+      "description": "블록체인 기반 저작권 관리 체계와 C2PA 출처증명을 결합한 신뢰성 기술을 개발"
+    }
+  ],
+  "organization": "연구책임자 김종원 교수\n참여 교수진 6인\n산학 프로젝트 참여기업 22개사",
+  "period": "2026 ~ 2029 (4년 · 3단계)",
+  "funder": "문화체육관광부",
+  "contact": {
+    "email": "jwkim@smu.ac.kr",
+    "phone": "",
+    "address": ""
+  }
+}

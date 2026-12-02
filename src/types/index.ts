@@ -1,7 +1,74 @@
 import type { TopicKey } from '../constants/topics';
 
+// ===== 사업단(Center) =====
+export interface CenterAbout {
+  name: string;
+  // 히어로 대제목에 쓰는 짧은 명칭
+  shortName?: string;
+  nameEn?: string;
+  tagline?: string;
+  overview?: string;
+  goals?: string[];
+  core?: CenterCore[];
+  consortium?: CenterOrg[];
+  organization?: string;
+  period?: string;
+  funder?: string;
+  contact?: { email?: string; phone?: string; address?: string };
+}
+
+export interface CenterCore {
+  // C / O / R / E 같은 머리글자
+  letter: string;
+  title: string;
+  description: string;
+}
+
+export interface CenterOrg {
+  // 주관연구개발기관 / 해외협력기관 / 공동연구개발기관 등
+  role: string;
+  name: string;
+  description?: string;
+}
+
+export interface CenterMetric {
+  label: string;
+  value: string;
+}
+
+export interface CenterAchievement {
+  title: string;
+  date?: string;
+  // seminar | training | report | award | media | etc
+  category?: string;
+  summary?: string;
+  metrics?: CenterMetric[];
+  link?: string;
+  image_name?: string;
+  createdAt?: string;
+}
+
+export interface CenterFile {
+  // public/uploads/center/ 아래의 실제 파일명
+  file: string;
+  label?: string;
+  size?: string;
+}
+
+export interface CenterResource {
+  title: string;
+  date?: string;
+  // seminar | training | report | etc
+  category?: string;
+  host?: string;
+  description?: string;
+  files?: CenterFile[];
+  createdAt?: string;
+}
+
+
 // 네비게이션 메뉴 타입
-export type MenuType = 'Main' | 'People' | 'Research' | 'Project' | 'Playground' | 'News' | 'Patent' | 'Recruitment';
+export type MenuType = 'Main' | 'People' | 'Research' | 'Project' | 'Playground' | 'News' | 'Patent' | 'Center' | 'Recruitment';
 
 // 페이지 props 타입
 export interface PageProps {

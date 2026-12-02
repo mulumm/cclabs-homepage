@@ -7,6 +7,7 @@ import ResearchPage from './pages/Research/ResearchMain';
 import ProjectPage from './pages/Project/ProjectMain';
 import NewsPage from './pages/News/NewsList';
 import PatentPage from './pages/Patent/PatentList';
+import CenterPage from './pages/Center/CenterMain';
 import RecruitmentPage from './pages/Recruitment/RecruitmentPage';
 import type { MenuType } from './types';
 
@@ -34,6 +35,10 @@ function App() {
           setCurrentPage('People');
           return;
         }
+        if (h.startsWith('#center:') || h.startsWith('#center')) {
+          setCurrentPage('Center');
+          return;
+        }
       } catch {
         // ignore
       }
@@ -58,6 +63,8 @@ function App() {
         return <NewsPage />;
       case 'Patent':
         return <PatentPage />;
+      case 'Center':
+        return <CenterPage />;
       case 'Recruitment':
         return <RecruitmentPage />;
       default:

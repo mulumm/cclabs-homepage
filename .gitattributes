@@ -1,0 +1,25 @@
+# 소스는 저장소에 LF로 보관하고 Windows 작업 트리에서는 CRLF로 체크아웃
+* text=auto
+
+# 업로드 자산은 줄바꿈 변환 금지 (변환 시 파일이 깨짐)
+*.pdf binary
+*.hwp binary
+*.hwpx binary
+*.doc binary
+*.docx binary
+*.ppt binary
+*.pptx binary
+*.xls binary
+*.xlsx binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
