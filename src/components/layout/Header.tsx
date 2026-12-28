@@ -25,7 +25,7 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
     People: ['ADVISOR', 'RESEARCH PROFESSORS', 'PH.D. STUDENTS', "MASTER'S STUDENTS", 'UNDERGRADUATE STUDENTS', 'ALUMNI'],
     Research: ['International Conference', 'International Journal', 'Korean Conference', 'Korean Journal'],
     Project: ['GOVERNMENT PROJECT', 'INDUSTRY COLLABORATION'],
-    Center: ['ABOUT', 'ACHIEVEMENTS', 'RESOURCES'],
+    Center: ['ABOUT', 'RESOURCES'],
   };
 
   // [핵심] 텍스트 매핑 로직을 함수로 분리 (유지보수 용이성)
@@ -49,7 +49,6 @@ const Header = ({ currentPage, onPageChange }: HeaderProps) => {
     }
     if (menu === 'Center') {
       if (lowered.includes('about')) return 'about';
-      if (lowered.includes('achievement')) return 'achievements';
       if (lowered.includes('resource')) return 'resources';
       return subItem;
     }

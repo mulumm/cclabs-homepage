@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Target, Building2, CalendarRange, Mail, Phone, MapPin, Sparkles, Network,
-  Download, FileText, Trophy, Users, ArrowUpRight
+  Download, FileText, Users
 } from 'lucide-react';
-import type { CenterAbout, CenterAchievement, CenterResource } from '../../types';
+import type { CenterAbout, CenterResource } from '../../types';
 
-// 사업단 공간: 소개 / 성과 / 자료실 3개 탭
-const TABS = ['About', 'Achievements', 'Resources'] as const;
+// 사업단 공간: 소개 / 자료실 2개 탭
+const TABS = ['About', 'Resources'] as const;
 type Tab = (typeof TABS)[number];
 
 
-// 자료실·성과 항목의 분류 배지 색상
+// 자료실 항목의 분류 배지 색상
 const BADGE: Record<string, string> = {
   seminar: 'bg-[#4dabf7]/10 text-[#4dabf7] border-[#4dabf7]/20',
   training: 'bg-green-400/10 text-green-400 border-green-400/20',
@@ -24,7 +24,6 @@ const badgeClass = (c?: string) => BADGE[(c || 'etc').toLowerCase()] || BADGE.et
 const CenterPage = () => {
   const [tab, setTab] = useState<Tab>('About');
   const [about, setAbout] = useState<CenterAbout | null>(null);
-  const [achievements, setAchievements] = useState<CenterAchievement[]>([]);
   const [resources, setResources] = useState<CenterResource[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -33,13 +32,6 @@ const CenterPage = () => {
       const aboutMod = import.meta.glob<{ default: CenterAbout }>(
         '../../assets/data/center/about.json', { eager: true });
       for (const [, m] of Object.entries(aboutMod)) setAbout(m.default);
-
-      const achMod = import.meta.glob<{ default: CenterAchievement }>(
-        '../../assets/data/center/achievements/*.json', { eager: true });
-      setAchievements(
-        Object.values(achMod).map((m) => m.default)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-      );
 
       const resMod = import.meta.glob<{ default: CenterResource }>(
         '../../assets/data/center/resources/*.json', { eager: true });
@@ -265,55 +257,6 @@ const CenterPage = () => {
               )}
             </div>
           )
-        ) : tab === 'Achievements' ? (
-          /* ---------------- 사업성과 ---------------- */
-          achievements.length === 0 ? <Empty text="등록된 사업성과가 없습니다." /> : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {achievements.map((a, i) => (
-                <div
-                  key={a.title || i}
-                  className="group !bg-[#151b2b] rounded-3xl border border-white/5 hover:border-[#4dabf7]/30 transition-all duration-300 p-8 flex flex-col"
-                >
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider border ${badgeClass(a.category)}`}>
-                      {(a.category || 'ETC').toUpperCase()}
-                    </span>
-                    <span className="text-xs text-gray-500 font-mono">{a.date}</span>
-                  </div>
-
-                  <h3 className="text-xl font-bold !text-white mb-3 leading-snug group-hover:!text-[#4dabf7] transition-colors">
-                    {a.title}
-                  </h3>
-                  {a.summary && (
-                    <p className="text-gray-400 text-sm leading-relaxed flex-grow whitespace-pre-wrap">{a.summary}</p>
-                  )}
-
-                  {a.metrics && a.metrics.length > 0 && (
-                    <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-white/5">
-                      {a.metrics.map((m, j) => (
-                        <div key={j} className="px-3 py-2 rounded-xl bg-[#0f1420] border border-white/5">
-                          <p className="text-[10px] uppercase tracking-wider text-gray-500 mb-0.5">{m.label}</p>
-                          <p className="text-base font-bold !text-white">{m.value}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {a.link && (
-                    <a
-                      href={a.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 text-sm text-[#4dabf7] hover:!text-white transition-colors"
-                    >
-                      <span className="font-medium">자세히 보기</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          )
         ) : (
           /* ---------------- 자료실 ---------------- */
           resources.length === 0 ? <Empty text="등록된 자료가 없습니다." /> : (
@@ -366,14 +309,6 @@ const CenterPage = () => {
               </div>
             </>
           )
-        )}
-
-        {/* 성과 탭이 비어 있지 않을 때만 아래 요약 노출 */}
-        {!loading && tab === 'Achievements' && achievements.length > 0 && (
-          <div className="mt-16 flex items-center justify-center gap-3 text-gray-500 text-sm">
-            <Trophy size={16} className="text-[#4dabf7]" />
-            <span>총 {achievements.length}건의 사업성과</span>
-          </div>
         )}
       </div>
     </div>

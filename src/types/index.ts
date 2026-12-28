@@ -31,23 +31,6 @@ export interface CenterOrg {
   description?: string;
 }
 
-export interface CenterMetric {
-  label: string;
-  value: string;
-}
-
-export interface CenterAchievement {
-  title: string;
-  date?: string;
-  // seminar | training | report | award | media | etc
-  category?: string;
-  summary?: string;
-  metrics?: CenterMetric[];
-  link?: string;
-  image_name?: string;
-  createdAt?: string;
-}
-
 export interface CenterFile {
   // public/uploads/center/ 아래의 실제 파일명
   file: string;
